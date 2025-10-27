@@ -1,0 +1,40 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id        Int      @id @default(autoincrement())
+  name      String
+  email     String   @unique
+  password  String
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  movies    Movie[]  @relation("UserMovies")
+}
+
+model Movie {
+  id           Int      @id @default(autoincrement())
+  name         String
+  description  String
+  genre        String
+  rating       Float?
+  trailerUrl   String?
+  imageUrl     String?
+  s3ImageId    String?
+  releaseDate  DateTime
+  duration     Int?     
+  status       String   
+  language     String
+  budget       Float?
+  revenue      Float?
+  profit       Float?   
+  createdBy    Int?
+  user         User?    @relation("UserMovies", fields: [createdBy], references: [id])
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+}
